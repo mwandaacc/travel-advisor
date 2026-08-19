@@ -5,6 +5,7 @@ from src.schemas.models import (
     RecommendationSchema,
     BudgetSchema,
     CriticFeedbackSchema,
+    CurrencySchema,
 )
 
 
@@ -18,6 +19,7 @@ class AgentState(TypedDict):
     preferences: TravelPreferencesSchema
     recommendations: list[RecommendationSchema]
     budget: Optional[BudgetSchema]
+    currency_conversion: Optional[CurrencySchema]
     critic_feedback: Optional[CriticFeedbackSchema]
     next_agent: str
     iteration: int

@@ -12,6 +12,7 @@ def supervisor(state: AgentState) -> dict:
     prefs = state.get("preferences")
     recommendations = state.get("recommendations", [])
     budget = state.get("budget")
+    currency_conversion = state.get("currency_conversion")
     critic = state.get("critic_feedback")
     iteration = state.get("iteration", 0)
 
@@ -23,6 +24,9 @@ def supervisor(state: AgentState) -> dict:
 
     if not budget:
         return {"next_agent": "budget"}
+
+    if not currency_conversion:
+        return {"next_agent": "currency"}
 
     if critic is None:
         return {"next_agent": "critic"}

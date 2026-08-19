@@ -68,9 +68,16 @@ def interviewer(state: AgentState) -> dict:
         try:
             extracted = json.loads(raw.content.strip())
             updated = prefs.model_dump()
-            updated.update({k: v for k, v in extracted.items() if v is not None})
+            # Convert all values to strings except travellers and days (integers)
+            for k, v in extracted.items():
+                if v is None:
+                    continue
+                if k in ("travellers", "days"):
+                    updated[k] = int(v)
+                else:
+                    updated[k] = str(v)
             prefs = TravelPreferencesSchema(**updated)
-        except json.JSONDecodeError:
+        except (json.JSONDecodeError, ValueError):
             pass
 
     # Step 2: ask for next missing field

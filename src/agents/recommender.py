@@ -3,7 +3,7 @@ import numpy as np
 from langchain_ollama import ChatOllama
 from langchain_core.prompts import ChatPromptTemplate
 from src.agents.state import AgentState
-from src.schemas.models import RecommendationSchema
+from src.schemas.models import RecommendationSchema, TravelPreferencesSchema
 
 LLM_MODEL = "llama3:8b"
 TOP_K = 5

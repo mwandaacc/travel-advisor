@@ -73,3 +73,21 @@ class TripReportSchema(BaseModel):
     preferences: TravelPreferencesSchema
     recommendations: list[RecommendationSchema] = Field(default_factory=list)
     budget: Optional[BudgetSchema] = None
+
+class WebResultSchema(BaseModel):
+    """A single DuckDuckGo search result snippet."""
+
+    title: str
+    snippet: str
+    url: str
+
+class CurrencySchema(BaseModel):
+    """Exchange rate and converted budget."""
+
+    from_currency: str = Field(..., description="Original currency code")
+    to_currency: str = Field(default="PLN", description="Target currency code")
+    exchange_rate: float = Field(..., description="Exchange rate from source to target")
+    converted_accommodation_per_night: float
+    converted_meals_per_day: float
+    converted_transport_total: float
+    converted_entry_fees_total: float
