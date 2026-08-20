@@ -41,6 +41,9 @@ def run_chat() -> None:
         if state.get("next_agent") == "formatter":
             break
 
+        if state["preferences"].is_complete():
+            continue
+
         try:
             user_input = input("You: ").strip()
         except (KeyboardInterrupt, EOFError):
